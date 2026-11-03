@@ -36,25 +36,30 @@
 
         <!-- Hero section -->
         <section class="hero">
-            <h1>Discover the World<br>of Fragrance</h1>
+            <div class="hero-content">
+                <h1>Discover the World<br>of Fragrance</h1>
 
-            <p>
-                Explore perfumes, discover fragrance notes and share
-                your impressions with a community of scent lovers.
-            </p>
+                <p>
+                    Explore perfumes, discover fragrance notes and share
+                    your impressions with a community of scent lovers.
+                </p>
 
-            <form class="search-form" id="search" role="search">
-                <label for="perfume-search">Search fragrances</label>
-                <div class="search-box">
-                    <input
-                        type="search"
-                        id="perfume-search"
-                        name="query"
-                        placeholder="Search perfumes, brands, notes..."
-                    >
-                    <button type="submit">Search</button>
-                </div>
-            </form>
+                <form class="search-form" id="search" role="search">
+                    <label for="perfume-search">Search fragrances</label>
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="perfume-search"
+                            name="query"
+                            placeholder="Search perfumes, brands, notes..."
+                        >
+                        <button type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+            <img class="hero-image" src="images/toynew.jpg"
+                 alt="Colourful Moschino perfume bottles shaped like teddy bears"
+                 width="1650" height="2048">
         </section>
 
         <!-- Fragrance families -->
@@ -62,11 +67,46 @@
             <h2>EXPLORE BY FRAGRANCE FAMILY</h2>
 
             <ul class="family-list">
-                <li><a href="#perfumes" class="floral">Floral</a></li>
-                <li><a href="#perfumes" class="gourmand">Gourmand</a></li>
-                <li><a href="#perfumes" class="woody">Woody</a></li>
-                <li><a href="#perfumes" class="amber">Amber</a></li>
-                <li><a href="#perfumes" class="fresh">Fresh</a></li>
+                <li>
+                    <a href="#perfumes" class="floral">Floral</a>
+                    <ul>
+                        <li>Rose</li>
+                        <li>Jasmine</li>
+                        <li>Peony</li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#perfumes" class="gourmand">Gourmand</a>
+                    <ul>
+                        <li>Vanilla</li>
+                        <li>Caramel</li>
+                        <li>Chocolate</li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#perfumes" class="woody">Woody</a>
+                    <ul>
+                        <li>Sandalwood</li>
+                        <li>Cedar</li>
+                        <li>Vetiver</li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#perfumes" class="amber">Amber</a>
+                    <ul>
+                        <li>Benzoin</li>
+                        <li>Labdanum</li>
+                        <li>Vanilla</li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#perfumes" class="fresh">Fresh</a>
+                    <ul>
+                        <li>Bergamot</li>
+                        <li>Lemon</li>
+                        <li>Green tea</li>
+                    </ul>
+                </li>
             </ul>
         </section>
 
@@ -96,7 +136,7 @@
                     </div>
                     <h3>J`adore</h3>
                     <p class="brand">Dior</p>
-                    <p class="family-name">Amber Vanilla</p>
+                    <p class="family-name">Floral Fruity</p>
                 </article>
 
                 <article class="perfume-card">
@@ -119,6 +159,52 @@
                     <p class="family-name">Amber Floral</p>
                 </article>
 
+            </div>
+        </section>
+
+        <!-- Editorial cards -->
+        <section class="sillage-edit" id="sillage-edit">
+            <div class="section-heading">
+                <h2>The Sillage Edit</h2>
+            </div>
+            <p class="edit-intro">A little inspiration for your next fragrance discovery.</p>
+
+            <div class="edit-grid">
+                <article class="edit-card">
+                    <img src="images/families.webp"
+                         alt="Wood, flowers, amber and citrus representing fragrance families"
+                         width="1500" height="1000" loading="lazy">
+                    <div class="edit-content">
+                        <p class="edit-category">FRAGRANCE GUIDE</p>
+                        <h3>Explore Fragrance Families</h3>
+                        <p>From floral to woody, discover the families that help describe a fragrance.</p>
+                        <a href="#notes">Explore the families →</a>
+                    </div>
+                </article>
+
+                <article class="edit-card">
+                    <img class="signature-image" src="images/ownscent.webp"
+                         alt="Decorative glass perfume bottle on a beige background"
+                         width="1600" height="1600" loading="lazy">
+                    <div class="edit-content">
+                        <p class="edit-category">SCENT INSPIRATION</p>
+                        <h3>Find Your Signature Scent</h3>
+                        <p>Start with your favourite fragrance family and explore scents at your own pace.</p>
+                        <a href="#scent-finder">Discover the steps →</a>
+                    </div>
+                </article>
+
+                <article class="edit-card">
+                    <img src="images/profilesfr.png"
+                         alt="A collection of perfume bottles arranged on two shelves"
+                         width="1200" height="630" loading="lazy">
+                    <div class="edit-content">
+                        <p class="edit-category">PERFUME DISCOVERY</p>
+                        <h3>Compare Fragrance Profiles</h3>
+                        <p>Discover how popular perfumes differ in their families and character.</p>
+                        <a href="#comparison">Compare the fragrances →</a>
+                    </div>
+                </article>
             </div>
         </section>
 
