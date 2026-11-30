@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
 
 :root {
@@ -8,7 +7,7 @@
     --accent: #B99475;
 }
 
-/* Универсальный селектор: размеры включают отступы и рамки. */
+/* Загальні налаштування та блочна модель. */
 * {
     box-sizing: border-box;
 }
@@ -29,8 +28,49 @@ a {
     text-decoration: none;
 }
 
+/* Спільні контейнери та заголовки розділів. */
+.popular,
+.sillage-edit,
+.comparison,
+.scent-finder,
+.information,
+.community {
+    width: min(calc(100% - 2.5rem), 77.5rem);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 45px 0 85px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.comparison h2,
+.scent-finder h2,
+.information h2,
+.community h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.section-heading a {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Шапка та навігація. */
 .site-header {
-    padding: 0 70px;
+    padding: 0 clamp(1rem, 5vw, 4.375rem);
 }
 
 .header-top {
@@ -86,6 +126,12 @@ a {
     color: var(--accent);
 }
 
+.menu-toggle,
+.menu-state {
+    display: none;
+}
+
+/* Головний екран і макет пошуку. */
 .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -93,30 +139,30 @@ a {
     gap: 50px;
     max-width: 1300px;
     margin: 0 auto;
-    padding: 55px 30px 65px;
+    padding: 55px clamp(1.25rem, 3vw, 1.875rem) 65px;
 }
 
 .hero-content {
     min-width: 0;
+    animation: appear .65s ease-out;
 }
 
 .hero-image {
     display: block;
     width: 100%;
-    height: 480px;
+    height: clamp(18rem, 38vw, 30rem);
     object-fit: cover;
     border-radius: 8px;
 }
 
 .hero h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 68px;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
     font-weight: 500;
     line-height: 1.05;
     margin: 0 0 30px;
 }
 
-/* Дочерний селектор: только абзац внутри текстового блока. */
 .hero-content > p {
     max-width: 720px;
     margin: 0 0 30px;
@@ -146,7 +192,6 @@ a {
     overflow: hidden;
 }
 
-/* Атрибутный селектор: поле поиска. */
 .search-box input[type="search"] {
     flex: 1;
     min-width: 0;
@@ -175,6 +220,13 @@ input:focus-visible {
     border-color: var(--text);
 }
 
+/* Пошук поки є елементом макета. */
+.search-box button:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+/* Парфумерні сімейства. */
 .families {
     text-align: center;
     padding: 15px 20px 115px;
@@ -205,7 +257,6 @@ input:focus-visible {
     text-align: center;
 }
 
-/* Вложенный список: примеры нот каждого семейства ароматов. */
 .family-list ul {
     list-style-type: circle;
     list-style-position: outside;
@@ -223,44 +274,7 @@ input:focus-visible {
 .amber { background: #D8B36A; }
 .fresh { background: #A9C9BE; }
 
-.popular,
-.sillage-edit,
-.comparison,
-.scent-finder,
-.information,
-.community {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 45px 0 85px;
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 30px;
-}
-
-.section-heading h2,
-.comparison h2,
-.scent-finder h2,
-.information h2,
-.community h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
-    font-weight: 500;
-    margin: 0 0 20px;
-}
-
-.section-heading h2 {
-    margin: 0;
-}
-
-.section-heading a {
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
+/* Картки ароматів. */
 .perfume-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -292,7 +306,19 @@ input:focus-visible {
     margin: 16px 0 8px;
 }
 
-/* Селектор идентификатора: уникальный раздел главной страницы. */
+.brand {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 10px;
+}
+
+.family-name {
+    font-size: 12px;
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+/* Редакційні матеріали. */
 #sillage-edit {
     border-top: 1px solid #DED8D0;
 }
@@ -324,7 +350,7 @@ input:focus-visible {
     object-position: center;
 }
 
-/* Смещаем кадр к флакону, убирая лишний фон сверху. */
+/* Кадрування фотографії флакона. */
 .edit-card .signature-image {
     object-position: center 65%;
 }
@@ -347,7 +373,6 @@ input:focus-visible {
     margin: 0;
 }
 
-/* Соседний селектор: описание сразу после заголовка. */
 .edit-card h3 + p {
     color: var(--muted);
     font-size: 14px;
@@ -359,34 +384,6 @@ input:focus-visible {
     font-size: 13px;
     text-decoration: underline;
     text-underline-offset: 4px;
-}
-
-.information h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 46px;
-    font-weight: 500;
-}
-
-.information section {
-    margin-bottom: 35px;
-}
-
-.information section p,
-.information li {
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.brand {
-    font-size: 14px;
-    color: var(--muted);
-    margin: 0 0 10px;
-}
-
-.family-name {
-    font-size: 12px;
-    color: var(--accent);
-    margin: 0 0 10px;
 }
 
 .comparison,
@@ -404,6 +401,7 @@ input:focus-visible {
     line-height: 1.7;
 }
 
+/* Таблиця порівняння. */
 .table-wrapper {
     overflow-x: auto;
     margin-top: 35px;
@@ -434,9 +432,30 @@ th {
     font-weight: 600;
 }
 
+/* Пошук власного аромату та сторінка про проєкт. */
 .scent-finder ol {
     padding-left: 25px;
     line-height: 2.5;
+}
+
+.information {
+    overflow-wrap: anywhere;
+}
+
+.information h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 2.875rem);
+    font-weight: 500;
+}
+
+.information section {
+    margin-bottom: 35px;
+}
+
+.information section p,
+.information li {
+    color: var(--muted);
+    line-height: 1.7;
 }
 
 .about-link {
@@ -451,6 +470,7 @@ th {
     font-size: 13px;
 }
 
+/* Нижній колонтитул. */
 .site-footer {
     text-align: center;
     background: #EEE8E1;
@@ -460,29 +480,30 @@ th {
     line-height: 2;
 }
 
-@media (max-width: 1300px) {
-    .popular,
-    .sillage-edit,
-    .comparison,
-    .scent-finder,
-    .information,
-    .community {
-        margin: 0 30px;
-    }
+/* Переходи, наведення та поява контенту. */
+a,
+button,
+.perfume-card,
+.edit-card {
+    transition: color .2s, background .2s, transform .2s, box-shadow .2s;
 }
 
-@media (max-width: 900px) {
+.perfume-card:hover,
+.edit-card:hover {
+    transform: translateY(-.3rem);
+    box-shadow: 0 .6rem 1.5rem #25221f14;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Планшети та вузькі вікна. */
+@media screen and (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
         gap: 30px;
-    }
-
-    .hero-image {
-        height: 380px;
-    }
-
-    .edit-grid {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .perfume-grid {
@@ -503,43 +524,164 @@ th {
     .main-nav ul {
         gap: 20px;
     }
+}
 
-    .hero h1 {
-        font-size: 50px;
+@media screen and (min-width: 551px) and (max-width: 900px) {
+    .site-header {
+        padding-inline: 1.5rem;
+    }
+
+    .edit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 550px) {
+/* Смартфони: одна колонка та меню на HTML/CSS. */
+@media screen and (max-width: 550px) {
+    .header-top {
+        min-height: auto;
+        padding-block: 1rem;
+    }
+
+    .tagline {
+        font-size: .6rem;
+    }
+
+    .menu-state {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .menu-state:focus-visible + .menu-toggle {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        width: 100%;
+        padding: .8rem;
+        border: 1px solid #dcd6cf;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .main-nav {
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        border: 0;
+        transition: max-height .3s ease, visibility .3s;
+    }
+
+    .menu-state:checked ~ .main-nav {
+        max-height: 25rem;
+        visibility: visible;
+        border-bottom: 1px solid #dcd6cf;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: .25rem;
+    }
+
+    .main-nav a {
+        display: block;
+        padding: .8rem;
+    }
+
     .hero {
-        padding: 35px 20px;
+        padding-block: 35px;
     }
 
-    .hero-image {
-        height: 300px;
-    }
-
+    .perfume-grid,
     .edit-grid {
         grid-template-columns: 1fr;
     }
 
-    .site-header {
-        padding: 0 20px;
+    .section-heading {
+        gap: 15px;
+        align-items: flex-start;
+        flex-wrap: wrap;
     }
 
-    .perfume-grid {
-        grid-template-columns: 1fr;
+    .section-heading h2,
+    .comparison h2,
+    .scent-finder h2,
+    .information h2,
+    .community h2 {
+        font-size: 2rem;
     }
 
-    .hero h1 {
-        font-size: 40px;
+    .search-box input[type="search"] {
+        padding: 1rem .6rem;
     }
 
     .search-box button {
         padding: 0 15px;
     }
 
-    .section-heading {
-        gap: 15px;
-        align-items: flex-start;
+    .families {
+        padding-bottom: 3rem;
+    }
+
+    .family-list {
+        gap: .8rem;
+    }
+
+    .family-list > li {
+        flex: 1 1 8rem;
+    }
+
+    .family-list a {
+        min-width: 0;
+    }
+
+    .perfume-image {
+        height: 16rem;
+    }
+
+    th,
+    td {
+        padding: .8rem;
+    }
+
+    .table-wrapper table {
+        min-width: 34rem;
+    }
+}
+
+/* Горизонтальна орієнтація з невеликою висотою вікна. */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        padding-block: 1.5rem;
+    }
+
+    .hero-image {
+        height: 16rem;
+    }
+}
+
+/* Врахування налаштувань зменшення руху. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

@@ -20,7 +20,9 @@
             </div>
         </div>
 
-        <nav class="main-nav" aria-label="Main navigation">
+        <input class="menu-state" type="checkbox" id="menu-state" aria-label="Open navigation">
+        <label class="menu-toggle" for="menu-state">☰ <span>Menu</span></label>
+        <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
             <ul>
                 <li><a href="#home">HOME</a></li>
                 <li><a href="#perfumes">PERFUMES</a></li>
@@ -44,7 +46,7 @@
                     your impressions with a community of scent lovers.
                 </p>
 
-                <form class="search-form" id="search" role="search">
+                <div class="search-form" id="search" role="search">
                     <label for="perfume-search">Search fragrances</label>
                     <div class="search-box">
                         <input
@@ -53,9 +55,9 @@
                             name="query"
                             placeholder="Search perfumes, brands, notes..."
                         >
-                        <button type="submit">Search</button>
+                        <button type="button" disabled>Search</button>
                     </div>
-                </form>
+                </div>
             </div>
             <img class="hero-image" src="images/toynew.jpg"
                  alt="Colourful Moschino perfume bottles shaped like teddy bears"
@@ -295,6 +297,5 @@
         <p>Educational web project · 2026</p>
         <a href="about.html">About Sillage</a>
     </footer>
-
 </body>
 </html>
