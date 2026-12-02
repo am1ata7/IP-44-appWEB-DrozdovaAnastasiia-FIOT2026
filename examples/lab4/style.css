@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+    background: #f7f4ef;
+    color: #25221f;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    width: min(48rem, calc(100% - 2rem));
+    margin: 2rem auto;
+}
+
+section {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #d0beae;
+    border-radius: .5rem;
+    background: white;
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+#tasks,
+.operands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+button,
+input {
+    padding: .5rem;
+    font: inherit;
+}
+
+button {
+    border: 1px solid #b99475;
+    border-radius: .25rem;
+    background: #f7f4ef;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #eaded1;
+}
+
+.operands input {
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 12rem);
+    margin-top: .25rem;
+}
+
+#calculator {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .4rem;
+    max-width: 20rem;
+    margin-top: 1rem;
+}
+
+a,
+output {
+    color: #65422d;
+}

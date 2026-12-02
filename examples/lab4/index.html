@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторна робота №4 — JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/lesson-4.js" defer></script>
+</head>
+<body>
+    <main>
+        <a href="../../index.html">← Sillage</a>
+        <h1>Лабораторна робота №4</h1>
+        <p>ІП-44 · Дроздова Анастасія · Варіант 3</p>
+        <section>
+            <h2>Завдання №1–8</h2>
+            <p>Натисніть кнопку завдання та перегляньте результат у консолі браузера.</p>
+            <div id="tasks">
+                <button type="button" data-task="1">1. Знак числа</button>
+                <button type="button" data-task="2">2. Пора року</button>
+                <button type="button" data-task="3">3. Admin та User</button>
+                <button type="button" data-task="4">4. Вартість замовлення</button>
+                <button type="button" data-task="5">5. Перевірка на спам</button>
+                <button type="button" data-task="6">6. Фільтрація чисел</button>
+                <button type="button" data-task="7">7. Масиви та сортування</button>
+                <button type="button" data-task="8">8. Двовимірний масив</button>
+            </div>
+        </section>
+        <section>
+            <h2>Завдання №9. Калькулятор</h2>
+            <p>Для квадратного кореня достатньо першого числа. Операція % знаходить остачу від ділення.</p>
+            <div class="operands">
+                <label>Перше число <input id="first-number" inputmode="decimal" autocomplete="off"></label>
+                <label>Друге число <input id="second-number" inputmode="decimal" autocomplete="off"></label>
+            </div>
+            <div id="calculator" aria-label="Кнопки калькулятора">
+                <button type="button" data-key="7">7</button>
+                <button type="button" data-key="8">8</button>
+                <button type="button" data-key="9">9</button>
+                <button type="button" data-operation="/" aria-label="Ділення">÷</button>
+                <button type="button" data-key="4">4</button>
+                <button type="button" data-key="5">5</button>
+                <button type="button" data-key="6">6</button>
+                <button type="button" data-operation="*" aria-label="Множення">×</button>
+                <button type="button" data-key="1">1</button>
+                <button type="button" data-key="2">2</button>
+                <button type="button" data-key="3">3</button>
+                <button type="button" data-operation="-" aria-label="Віднімання">−</button>
+                <button type="button" data-key="0">0</button>
+                <button type="button" data-key=".">.</button>
+                <button type="button" data-key="sign" aria-label="Змінити знак">±</button>
+                <button type="button" data-operation="+" aria-label="Додавання">+</button>
+                <button type="button" data-operation="%" aria-label="Остача від ділення">%</button>
+                <button type="button" data-operation="sqrt" aria-label="Квадратний корінь">√</button>
+                <button type="button" data-operation="power" aria-label="Піднесення до степеня">xʸ</button>
+                <button type="button" data-key="clear" aria-label="Очистити">C</button>
+            </div>
+            <p>Результат <output id="result" for="first-number second-number">—</output></p>
+        </section>
+        <a href="../../index.html#community">Завдання №10. Вхід до спільноти Sillage →</a>
+    </main>
+</body>
+</html>

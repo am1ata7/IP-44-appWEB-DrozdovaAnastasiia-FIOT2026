@@ -7,6 +7,8 @@
     <meta name="description" content="Sillage — a fragrance encyclopedia and community for perfume lovers.">
     <title>Sillage | The Fragrance Encyclopedia</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/forum.js" defer></script>
+    <script src="js/fragrance-search.js" defer></script>
 </head>
 <body>
 
@@ -16,7 +18,7 @@
             <a href="index.html" class="logo">SILLAGE</a>
             <div class="header-icons">
                 <a href="#search" aria-label="Search">⌕</a>
-                <a href="#community" aria-label="Community">♙</a>
+                <button class="account-icon" id="account-button" type="button" aria-label="Forum account" aria-haspopup="dialog">♙</button>
             </div>
         </div>
 
@@ -46,7 +48,7 @@
                     your impressions with a community of scent lovers.
                 </p>
 
-                <div class="search-form" id="search" role="search">
+                <form class="search-form" id="search" role="search">
                     <label for="perfume-search">Search fragrances</label>
                     <div class="search-box">
                         <input
@@ -55,9 +57,9 @@
                             name="query"
                             placeholder="Search perfumes, brands, notes..."
                         >
-                        <button type="button" disabled>Search</button>
+                        <button type="submit">Search</button>
                     </div>
-                </div>
+                </form>
             </div>
             <img class="hero-image" src="images/toynew.jpg"
                  alt="Colourful Moschino perfume bottles shaped like teddy bears"
@@ -115,13 +117,15 @@
         <!-- Popular perfumes -->
         <section class="popular" id="perfumes">
             <div class="section-heading">
-                <h2>Popular Fragrances</h2>
+                <h2 id="fragrance-heading" tabindex="-1">Popular Fragrances</h2>
                 <a href="#comparison">VIEW ALL →</a>
             </div>
 
+            <p id="fragrance-results" role="status" hidden></p>
+            <button class="forum-secondary" id="clear-fragrance-search" type="button" hidden>Clear search</button>
             <div class="perfume-grid">
 
-                <article class="perfume-card">
+                <article class="perfume-card" data-notes="Orange, jasmine, rose, patchouli, vetiver">
                     <div class="perfume-image">
                         <img src="images/chanel-coco-mademoiselle.jpg"
                         alt="Chanel Coco Mademoiselle perfume">
@@ -131,17 +135,17 @@
                     <p class="family-name">Amber Floral</p>
                 </article>
 
-                <article class="perfume-card">
+                <article class="perfume-card" data-notes="Ylang-ylang, Damascus rose, jasmine">
                     <div class="perfume-image">
                         <img src="images/s2373868-main-zoom.webp"
-                             alt="Dior J`adore">
+                             alt="Dior J’adore">
                     </div>
-                    <h3>J`adore</h3>
+                    <h3>J’adore</h3>
                     <p class="brand">Dior</p>
                     <p class="family-name">Floral Fruity</p>
                 </article>
 
-                <article class="perfume-card">
+                <article class="perfume-card" data-notes="Lavender, orange blossom, vanilla, musk">
                     <div class="perfume-image">
                         <img src="images/libre___190827.webp"
                              alt="Yves Saint Laurent Libre perfume">
@@ -151,7 +155,7 @@
                     <p class="family-name">Amber Fougère</p>
                 </article>
 
-                <article class="perfume-card">
+                <article class="perfume-card" data-notes="Jasmine, saffron, ambergris, cedar">
                     <div class="perfume-image">
                         <img src="images/OIP.webp"
                              alt="Maison Francis Kurkdjian Baccarat Rouge 540 perfume">
@@ -234,7 +238,7 @@
                             <td>Elegant, fresh</td>
                         </tr>
                         <tr>
-                            <td>J`adore</td>
+                            <td>J’adore</td>
                             <td>Dior</td>
                             <td>Floral Fruity</td>
                             <td>Warm, sweet</td>
@@ -287,10 +291,36 @@
                 Share impressions, discover new scents and explore
                 the world of perfumery together.
             </p>
-            <p class="coming-soon">Community features are coming soon.</p>
+            <p id="forum-status" role="status">Sign in to post a fragrance impression.</p>
+            <button class="forum-button" id="forum-sign-in" type="button" aria-haspopup="dialog">Sign in</button>
+            <form id="impression-form" hidden>
+                <label for="impression">Your fragrance impression</label>
+                <textarea id="impression" rows="3" maxlength="300" required></textarea>
+                <button class="forum-button" type="submit">Post impression</button>
+            </form>
+            <ul class="forum-posts" id="forum-posts" aria-label="Fragrance impressions"></ul>
         </section>
 
     </main>
+
+    <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+        <h2 id="account-title">Sign in to Sillage</h2>
+        <form id="account-form" novalidate>
+            <p>Demo account: <strong>ScentLover</strong> / <strong>Sillage2026</strong></p>
+            <label for="forum-username">Username</label>
+            <input id="forum-username" autocomplete="username" required autofocus>
+            <label for="forum-password">Password</label>
+            <input id="forum-password" type="password" autocomplete="current-password" required>
+            <p id="account-error" class="account-error" role="alert"></p>
+            <button class="forum-button" type="submit">Sign in</button>
+            <button class="forum-secondary" id="account-cancel" type="button">Cancel</button>
+        </form>
+        <div id="account-session" hidden>
+            <p id="account-greeting"></p>
+            <button class="forum-button" id="account-sign-out" type="button">Sign out</button>
+            <button class="forum-secondary" id="account-close" type="button">Close</button>
+        </div>
+    </dialog>
 
     <footer class="site-footer">
         <p>SILLAGE — THE FRAGRANCE ENCYCLOPEDIA</p>

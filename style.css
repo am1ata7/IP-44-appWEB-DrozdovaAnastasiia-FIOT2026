@@ -220,10 +220,12 @@ input:focus-visible {
     border-color: var(--text);
 }
 
-/* Пошук поки є елементом макета. */
-.search-box button:disabled {
-    cursor: default;
-    opacity: .7;
+#fragrance-results {
+    color: var(--muted);
+}
+
+#clear-fragrance-search {
+    margin-bottom: 1rem;
 }
 
 /* Парфумерні сімейства. */
@@ -684,4 +686,87 @@ button,
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* Обліковий запис і відгуки спільноти. */
+.account-icon {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.account-dialog {
+    width: min(420px, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.account-dialog::backdrop {
+    background: rgb(37 34 31 / 55%);
+}
+
+.account-dialog h2 {
+    margin-top: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+}
+
+.account-dialog label,
+#impression-form label {
+    display: block;
+    margin-top: 1rem;
+}
+
+.account-dialog input,
+#impression-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    margin: .4rem 0 .8rem;
+    padding: .6rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.account-dialog input[aria-invalid="true"] {
+    border-color: #9c2929;
+}
+
+.account-error {
+    color: #9c2929;
+}
+
+.forum-button,
+.forum-secondary {
+    padding: .6rem 1rem;
+    border: 1px solid #543c2b;
+    border-radius: 6px;
+    background: #543c2b;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.forum-secondary {
+    background: transparent;
+    color: #543c2b;
+}
+
+.forum-posts {
+    max-width: 36rem;
+    padding: 0;
+    list-style: none;
+}
+
+.forum-posts li {
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--accent);
+    overflow-wrap: anywhere;
 }
