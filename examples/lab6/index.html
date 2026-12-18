@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторна робота №6 — DOM і події</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/lesson-6.js" defer></script>
+</head>
+<body>
+<main class="lab-page">
+    <a class="back-link" href="../../index.html">← Sillage</a>
+    <header class="lab-heading">
+        <p class="eyebrow">ІП-44 · Дроздова Анастасія · Варіант 3</p>
+        <h1>Лабораторна робота №6</h1>
+        <p>Прототипи, класи, DOM, події та делегування подій</p><p>Мета: відпрацювати роботу з DOM, обробниками та делегуванням подій у вебзастосунку.</p>
+    </header>
+    <section class="lab-panel" aria-labelledby="prototype-title">
+        <h2 id="prototype-title">Класи та прототипи</h2>
+        <p>Метод describe оголошений у класі та доступний екземпляру через прототип.</p>
+        <output id="prototype-output" class="status"></output>
+    </section>
+    <section class="lab-panel" aria-labelledby="task3-title">
+        <h2 id="task3-title">Варіант 3 · приховати / розкрити текст</h2>
+        <p>Введений текст можна приховати зірочками та знову розкрити кнопкою.</p>
+        <div class="inline-controls">
+            <label for="secret-text">Текст</label>
+            <input id="secret-text" type="text" value="Мої улюблені ноти: жасмин і ваніль">
+            <button id="toggle-secret" type="button" aria-pressed="false">Приховати</button>
+        </div>
+    </section>
+    <section class="lab-panel" aria-labelledby="task5-title">
+        <h2 id="task5-title">Подія click на window</h2>
+        <p class="taskTitle">Натисніть усередині або поза зеленим прямокутником. Результат (true/false) з'явиться в консолі.</p>
+        <div id="place" role="img" aria-label="Зелений прямокутник для перевірки кліку"></div>
+    </section>
+    <section class="lab-panel" aria-labelledby="task7-title">
+        <h2 id="task7-title">Завдання 7 · категорії</h2>
+        <p>Скрипт підраховує категорії й вкладені елементи, використовуючи forEach та навігацію по DOM.</p>
+        <ul id="categories">
+            <li class="item"><h2>Animals</h2><ul><li>Cat</li><li>Hamster</li><li>Horse</li><li>Parrot</li></ul></li>
+            <li class="item"><h2>Products</h2><ul><li>Bread</li><li>Parsley</li><li>Cheese</li></ul></li>
+            <li class="item"><h2>Technologies</h2><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li></ul></li>
+        </ul>
+        <p id="category-summary" class="status" role="status"></p>
+    </section>
+    <section class="lab-panel" aria-labelledby="task8-title">
+        <h2 id="task8-title">Завдання 8 · форма входу</h2>
+        <p>Перевірка заповнення зроблена на JavaScript. Успішний результат виводиться в консоль.</p>
+        <form class="login-form" id="login-form">
+            <label>Email<input type="email" name="email" autocomplete="email"></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password"></label>
+            <button type="submit">Log in</button>
+        </form>
+        <p id="login-status" class="status" role="status"></p>
+    </section>
+    <section class="lab-panel" aria-labelledby="task9-title">
+        <h2 id="task9-title">Завдання 9 · випадковий колір</h2>
+        <p>Колір фону сторінки та його HEX-код змінюються після натискання.</p>
+        <p>Background color: <output id="color-value">—</output></p>
+        <button class="change-color" id="change-color" type="button">Change color</button>
+    </section>
+    <section class="lab-panel" aria-labelledby="task10-title">
+        <h2 id="task10-title">Завдання 10 · створення колекції</h2>
+        <p>Створює від 1 до 100 квадратів. Розмір кожного наступного збільшується на 10 px.</p>
+        <div class="inline-controls" id="controls">
+            <label for="box-count">Кількість елементів</label>
+            <input id="box-count" type="number" min="1" max="100" step="1" value="5">
+            <button type="button" data-create>Create</button>
+            <button type="button" data-destroy>Destroy</button>
+        </div>
+        <div id="boxes" aria-live="polite"></div>
+    </section>
+    <nav class="lab-next" aria-label="Інші лабораторні роботи"><a href="../lab5/index.html">← Лабораторна №5</a><a href="../lab7/index.html">Лабораторна №7 →</a></nav>
+</main>
+</body>
+</html>
+

@@ -770,3 +770,67 @@ button,
     border-bottom: 1px solid var(--accent);
     overflow-wrap: anywhere;
 }
+.perfume-detail-button { margin-top: .65rem; padding: .55rem .8rem; border: 1px solid #98785d; border-radius: .2rem; background: #f7f4ef; color: #25221f; font: inherit; cursor: pointer; }
+.perfume-detail-button:hover { background: #eaded1; }
+.perfume-detail-dialog { position: fixed; width: min(32rem, calc(100% - 2rem)); border: 1px solid #d0beae; border-radius: .5rem; padding: 2rem; color: #25221f; background: #fff; }
+.perfume-detail-dialog::backdrop { background: rgb(25 22 19 / 65%); }
+.perfume-detail-dialog h2 { margin: .25rem 0 1rem; font: 500 2.5rem 'Cormorant Garamond', Georgia, serif; }
+.perfume-detail-dialog p { line-height: 1.6; }
+.perfume-detail-dialog .edit-category { color: #65422d; letter-spacing: .12em; font-size: .75rem; }
+.dialog-close { position: absolute; top: .6rem; right: .7rem; border: 0; background: transparent; color: #25221f; font-size: 1.75rem; cursor: pointer; }
+
+.lab-reference-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: .75rem 0; }
+.lab-reference-links a { text-decoration: underline; text-underline-offset: .2em; }
+
+.lab-reference-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: .75rem 0; }
+.lab-reference-links a { text-decoration: underline; text-underline-offset: .2em; }
+.community-collections {
+    width: min(calc(100% - 2.5rem), 77.5rem);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 45px 0 85px;
+    border-top: 1px solid #DED8D0;
+}
+.community-collections h2 {
+    margin: 0 0 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+}
+.community-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.community-gallery-item {
+    overflow: hidden;
+    aspect-ratio: 1.65 / 1;
+    background: #e9e2db;
+}
+.community-gallery-link { display: block; width: 100%; height: 100%; }
+.community-gallery-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+.community-gallery-link:hover .community-gallery-image,
+.community-gallery-link:focus-visible .community-gallery-image { transform: scale(1.04); }
+.community-lightbox-fallback:not([open]) { display: none; }
+.community-lightbox-fallback { position: fixed; inset: 0; box-sizing: border-box; display: grid; place-items: center; width: auto; height: auto; max-width: 94vw; max-height: 94vh; margin: auto; padding: 2.5rem 1rem 1rem; overflow: visible; border: 0; background: transparent; }
+.community-lightbox-fallback::backdrop { background: rgb(0 0 0 / 85%); }
+.community-lightbox-fallback img { display: block; width: auto; height: auto; max-width: 88vw; max-height: 85vh; object-fit: contain; }
+.community-lightbox-close { position: absolute; top: .25rem; right: .6rem; border: 0; background: transparent; color: white; font-size: 2rem; cursor: pointer; }
+.lab-reference-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: .75rem 0; }
+.lab-reference-links a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 48rem) {
+    .community-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+}
+@media (max-width: 30rem) {
+    .community-gallery { grid-template-columns: 1fr; }
+    .community-collections h2 { font-size: 2rem; }
+}

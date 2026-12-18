@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Колекції спільноти Sillage з модальним переглядом фотографій.">
+    <title>Лабораторна робота №7 — Галерея</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../lab6/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+</head>
+<body>
+<main class="lab-page gallery-page">
+    <a class="back-link" href="../../index.html">← Sillage</a>
+    <header class="lab-heading">
+        <p class="eyebrow">ІП-44 · Дроздова Анастасія · Варіант 3</p>
+        <h1>Колекції користувачів</h1>
+    </header>
+    <ul class="gallery" aria-label="Колекції користувачів"></ul>
+    <nav class="lab-next" aria-label="Інші завдання">
+        <a href="../lab6/index.html">← Лабораторна №6</a>
+        <a href="2-form.html">Завдання №2 · Форма зворотного зв'язку →</a>
+    </nav>
+</main>
+<dialog class="gallery-fallback" id="gallery-fallback" aria-label="Перегляд зображення">
+    <button type="button" class="gallery-fallback-close" aria-label="Закрити зображення">×</button>
+    <img id="gallery-fallback-image" alt="">
+</dialog>
+</body>
+</html>
+
+
+

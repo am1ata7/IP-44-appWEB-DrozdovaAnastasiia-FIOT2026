@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Форма зворотного зв'язку з автозбереженням у localStorage.">
+    <title>Лабораторна робота №7 — Форма</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../lab6/style.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/2-form.js" defer></script>
+</head>
+<body>
+<main class="lab-page feedback-page">
+    <a class="back-link" href="index.html">← До галереї</a>
+    <header class="lab-heading">
+        <p class="eyebrow">Завдання №2 · Web Storage API</p>
+        <h1>Зворотний зв'язок</h1>
+        <p>Чернетка автоматично зберігається у браузері під час введення та відновлюється після оновлення сторінки.</p>
+    </header>
+    <section class="lab-panel">
+        <form class="feedback-form" autocomplete="off">
+            <label for="feedback-email">Email</label>
+            <input id="feedback-email" type="email" name="email" autofocus>
+            <label for="feedback-message">Message</label>
+            <textarea id="feedback-message" name="message" rows="8"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="feedback-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <nav class="lab-next" aria-label="Інші завдання">
+        <a href="index.html">← Галерея ароматів</a>
+        <a href="../lab6/index.html">Лабораторна №6 →</a>
+    </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+﻿.gallery-page { width: min(74rem, calc(100% - 2rem)); }
+.gallery-page .lab-heading { max-width: 48rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2rem 0; padding: 0; list-style: none; }
+.gallery-item { overflow: hidden; aspect-ratio: 1.65 / 1; border-radius: .3rem; background: #e9e2db; }
+.gallery-link { display: block; width: 100%; height: 100%; }
+.gallery-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.gallery-link:hover .gallery-image, .gallery-link:focus-visible .gallery-image { transform: scale(1.04); }
+.lightbox-image { display: block; width: auto; height: auto; max-width: 90vw; max-height: 88vh; object-fit: contain; }
+.basicLightbox.sillage-lightbox { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgb(25 22 19 / 88%); }
+.basicLightbox.sillage-lightbox .basicLightbox__placeholder { display: flex; align-items: center; justify-content: center; max-width: 100vw; max-height: 100vh; }
+.gallery-fallback:not([open]) { display: none; }
+.gallery-fallback { position: fixed; inset: 0; box-sizing: border-box; display: grid; place-items: center; width: auto; height: auto; max-width: 94vw; max-height: 94vh; margin: auto; padding: 2.5rem 1rem 1rem; overflow: visible; border: 0; background: transparent; }
+.gallery-fallback::backdrop { background: rgb(0 0 0 / 85%); }
+.gallery-fallback img { display: block; width: auto; height: auto; max-width: 88vw; max-height: 85vh; object-fit: contain; }
+.gallery-fallback-close { position: absolute; top: .25rem; right: .6rem; border: 0; background: transparent; color: white; font-size: 2rem; cursor: pointer; }
+@media (max-width: 48rem) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
+@media (max-width: 30rem) { .gallery { grid-template-columns: 1fr; } }
+
